@@ -682,13 +682,6 @@ gboolean move_window_callback (GtkWidget *widget UNUSED,
 				      event->time);
 	  break;
 	case 3:  /* right button */
-	  gtk_menu_popup (GTK_MENU (csim->menubar),
-			  NULL,  /* parent_menu_shell */
-			  NULL,  /* parent_menu_item */
-			  NULL,  /* func */
-			  NULL,  /* data */
-			  event->button,
-			  event->time);
 	  break;
 	}
     }
@@ -1026,16 +1019,6 @@ int main (int argc, char *argv[])
   vbox = gtk_vbox_new (FALSE, 1);
   gtk_container_add (GTK_CONTAINER (csim->event_box), vbox);
 
-  if (image_mask_bitmap)
-    {
-      csim->menubar = create_menus (csim, GTK_TYPE_MENU);
-    }
-  else
-    {
-      csim->menubar = create_menus (csim, GTK_TYPE_MENU_BAR);
-      gtk_box_pack_start (GTK_BOX (vbox), csim->menubar, FALSE, TRUE, 0);
-    }
-
   csim->fixed = gtk_fixed_new ();
   gtk_widget_set_size_request (csim->fixed,
 			       csim->kml->background_size.width,
@@ -1073,14 +1056,6 @@ int main (int argc, char *argv[])
   csim->sim = sim_init (ncd_fn,
 			(display_update_callback_fn_t *) gui_display_update,
 			csim->gui_display);  // display_update_callback_ref
-
-  // Only the Coconut platform (41C family) is configurable, so remove
-  // the Configure menu if the platform isn't a Coconut.
-  if (calcdef_get_platform (sim_get_calcdef (csim->sim)) != PLATFORM_COCONUT)
-    gtk_container_remove (GTK_CONTAINER (csim->menubar),
-			  gtk_item_factory_get_item (csim->main_menu_item_factory,
-						     "/Configure"));
-
 #ifdef HAS_DEBUGGER_GUI
   init_debugger_gui (csim);
 #endif
