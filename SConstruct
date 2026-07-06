@@ -57,6 +57,11 @@ vars.AddVariables (EnumVariable ('target',
                                  '',
                                  PathVariable.PathAccept),
 
+                   PathVariable ('libxml2',
+                                 'path to a local build of libxml2 (uses system libxml2 by default)',
+                                 None,
+                                 PathVariable.PathIsDir),
+
                    BoolVariable ('debug',
                                  help = 'compile for debugging',
                                  default = 1),

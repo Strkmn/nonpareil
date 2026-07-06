@@ -80,6 +80,11 @@ if build_env ['has_debugger_gui']:
 if build_env ['has_debugger_cli']:
     build_env.Append (CPPDEFINES = [('HAS_DEBUGGER_CLI', 1)])
 
+xmlp = build_env ['libxml2'] if 'libxml2' in build_env else None
+if xmlp and xmlp != '':
+    build_env.Prepend (CPPPATH=[xmlp, xmlp + '/include'],
+                       LIBPATH=[xmlp])
+
 #-----------------------------------------------------------------------------
 # common components
 #-----------------------------------------------------------------------------
